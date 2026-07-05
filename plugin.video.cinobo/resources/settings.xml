@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <category label="Λογαριασμός">
+    <setting id="email" type="text" label="Email" default=""/>
+    <setting id="password" type="text" label="Κωδικός" option="hidden" default=""/>
+  </category>
+  <category label="Αναπαραγωγή">
+    <setting id="subtitle_lang" type="labelenum" label="Προτιμώμενοι υπότιτλοι" values="Ελληνικά|English|Καμία" default="Ελληνικά"/>
+  </category>
+</settings>

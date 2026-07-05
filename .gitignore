@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[codz]
+*.pyc
+*.pyo
+*$py.class
+*.so
+
+# Kodi / addon runtime artifacts (never commit user data)
+session.json
+settings.xml.bak
+
+# Environments
+.env
+.venv
+env/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
