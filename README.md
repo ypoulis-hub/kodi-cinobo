@@ -112,7 +112,7 @@ Yes — it is regularly tested on LibreELEC running Kodi 21.
 |---|---|
 | Login failed | Wrong email or password. Confirm they work on cinobo.com, then re-enter them in the settings. |
 | "Not available in your region" | You are not on a Greek IP (or a VPN/proxy is active). Cinobo playback is geo-locked to Greece. |
-| Video does not start / DRM error | Widevine CDM missing. Install **InputStream Helper** from the Kodi repo and retry so it can download the CDM. |
+| Video does not start / DRM error | Widevine CDM missing **or outdated** (Google revokes old CDMs; `kodi.log` then shows `License server returned failure (HTTP error 403)`). Since v0.1.2 the add-on runs InputStream Helper before playback; if it still fails, open **InputStream Helper → (Re)install Widevine CDM** in its settings, or on Windows copy the current `widevinecdm.dll` + `manifest.json` from Chrome/Edge's `WidevineCdm` folder into `%APPDATA%\Kodi\cdm\`. |
 | Settings dialog is empty | Update to 0.1.1 or later. |
 | No 5.1 audio | Enable passthrough and set the channel count in **Settings → System → Audio**; some titles are stereo-only. |
 | Stream unavailable | The Cinobo/Magine backend may be temporarily down, or the title has left the catalogue. Retry later. |

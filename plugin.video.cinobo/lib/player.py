@@ -33,9 +33,9 @@ def play(handle, custom_id='', playable_id='', title='', offset=0):
 
     if not _check_inputstream():
         return _fail(handle,
-                     'Το inputstream.adaptive απαιτείται για την αναπαραγωγή '
-                     'αλλά δεν είναι διαθέσιμο. Εγκατέστησέ το από τον '
-                     'Add-on manager.')
+                     'Η αναπαραγωγή χρειάζεται το inputstream.adaptive και το '
+                     'Widevine CDM. Εγκατέστησε/ενημέρωσέ τα (Add-on manager ή '
+                     'InputStream Helper) και δοκίμασε ξανά.')
 
     # Resolve a playable id if we only have a customId.
     if not playable_id and custom_id:
@@ -81,10 +81,27 @@ def play(handle, custom_id='', playable_id='', title='', offset=0):
 
 
 def _check_inputstream():
+    """Make sure inputstream.adaptive and a *current* Widevine CDM are present.
+
+    Google revokes old Widevine CDMs; with a stale one every license request
+    fails (HTTP 403 "LicenseError") and nothing plays. InputStream Helper
+    installs the CDM and offers updates, so run its check on every play — it
+    is a no-op when everything is up to date.
+    """
     try:
-        return xbmcaddon.Addon('inputstream.adaptive') is not None
-    except RuntimeError:
-        return False
+        from inputstreamhelper import Helper
+    except ImportError:
+        log('inputstreamhelper not available - skipping Widevine check')
+        try:
+            return xbmcaddon.Addon('inputstream.adaptive') is not None
+        except RuntimeError:
+            return False
+    try:
+        return Helper('mpd', drm='com.widevine.alpha').check_inputstream()
+    except Exception as e:
+        # A helper bug should not block playback outright.
+        log('inputstreamhelper check failed: {}'.format(e))
+        return True
 
 
 def _configure_isa(item, pb):
